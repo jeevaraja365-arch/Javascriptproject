@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solar System Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header id="top">
+        <h1>Solar System Explorer</h1>
+        <p>Explore the wonders of our Solar System</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#explore">Explore</a>
+        <a href="#compare">Compare</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#tour">Tour</a>
+        <a href="#thank-you">Thank You</a>
+       <a href="#documentation">Documentation</a>
+       
+        
+            
+    </nav>
+
+    <div class="twinkle-stars"></div>
+
+    <main>
+
+
+     
+
+
+        <section id="home" class="home-page">
+
+    <div class="rocket rocket-one">🚀</div>
+    <div class="rocket rocket-two">🚀</div>
+    <div class="rocket rocket-three">🛸</div>
+
+    <div class="home-content">
+
+        <p class="home-label">
+            ✦ WELCOME, SPACE EXPLORER ✦
+        </p>
+
+        <h2>
+            THE UNIVERSE
+            <span>IS WAITING FOR YOU</span>
+        </h2>
+
+        <p class="home-description">
+            Beyond the stars, beyond imagination,
+            discover a universe full of mysteries.
+        </p>
+
+        <div class="quote-box">
+            <p id="spaceQuote">
+                "The universe is full of wonders.
+                Your journey starts here."
+            </p>
+        </div>
+
+        <div class="space-stats">
+            <span>🌞 1 Sun</span>
+            <span>🪐 8 Planets</span>
+            <span>✨ Infinite Wonders</span>
+        </div>
+
+        <button id="exploreBtn">
+            🚀 Explore Now
+        </button>
+        
+    </div>
+
+</section>
+
+        <!-- EXPLORE SECTION -->
+
+        <section id="explore">
+
+            <h2>Interactive Solar System</h2>
+
+            <p>Explore all eight planets in 3D.</p>
+
+
+            <!-- OLD 2D SOLAR SYSTEM - HIDDEN -->
+
+            <div class="orbit-container" style="display: none;">
+
+                <!-- SUN -->
+                <div class="sun">
+                    <img src="images/sun.jpg" alt="Sun">
+                </div>
+
+                <!-- MERCURY -->
+                <div class="orbit orbit-1">
+                    <div class="orbit-planet mercury"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="1"
+                         title="Mercury">
+                        <img src="images/mercury.jpg" alt="Mercury">
+                    </div>
+                </div>
+
+                <!-- VENUS -->
+                <div class="orbit orbit-2">
+                    <div class="orbit-planet venus"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="2"
+                         title="Venus">
+                        <img src="images/venus.jpg" alt="Venus">
+                    </div>
+                </div>
+
+                <!-- EARTH -->
+                <div class="orbit orbit-3">
+                    <div class="orbit-planet earth"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="3"
+                         title="Earth">
+                        <img src="images/earth.jpg" alt="Earth">
+                    </div>
+                </div>
+
+                <!-- MARS -->
+                <div class="orbit orbit-4">
+                    <div class="orbit-planet mars"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="4"
+                         title="Mars">
+                        <img src="images/mars.jpg" alt="Mars">
+                    </div>
+                </div>
+
+                <!-- JUPITER -->
+                <div class="orbit orbit-5">
+                    <div class="orbit-planet jupiter"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="5"
+                         title="Jupiter">
+                        <img src="images/jupitar.jpg" alt="Jupiter">
+                    </div>
+                </div>
+
+                <!-- SATURN -->
+                <div class="orbit orbit-6">
+                    <div class="orbit-planet saturn"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="6"
+                         title="Saturn">
+                        <img src="images/saturn.jpg" alt="Saturn">
+                    </div>
+                </div>
+
+                <!-- URANUS -->
+                <div class="orbit orbit-7">
+                    <div class="orbit-planet uranus"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="7"
+                         title="Uranus">
+                        <img src="images/uranus.jpg" alt="Uranus">
+                    </div>
+                </div>
+
+                <!-- NEPTUNE -->
+                <div class="orbit orbit-8">
+                    <div class="orbit-planet neptune"
+                         tabindex="0"
+                         role="button"
+                         data-planet-id="8"
+                         title="Neptune">
+                        <img src="images/neptune.jpg" alt="Neptune">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- NEW 3D SOLAR SYSTEM -->
+
+           <!-- 3D SOLAR SYSTEM -->
+<div id="solar3d-container"></div>
+
+<!-- PLANET INFORMATION PANEL -->
+<div class="planet-info-panel" id="planetInfoPanel">
+
+    <h3 id="infoPlanetName">Explore a Planet</h3>
+
+    <p id="infoPlanetType">
+        Select any planet in the 3D solar system.
+    </p>
+
+    <div class="planet-info-details">
+        <p><strong>Diameter:</strong> <span id="infoDiameter">--</span></p>
+
+        <p><strong>Distance from Sun:</strong> <span id="infoDistance">--</span></p>
+
+        <p><strong>Orbital Period:</strong> <span id="infoOrbit">--</span></p>
+
+        <p><strong>Moons:</strong> <span id="infoMoons">--</span></p>
+
+        <p><strong>Temperature:</strong> <span id="infoTemperature">--</span></p>
+    </div>
+
+</div>
+
+
+        </section>
+
+
+        <!-- PLANET TOUR -->
+
+        <section id="tour">
+
+            <h2>🚀 Solar System Planet Tour</h2>
+
+            <p>Discover each planet one by one!</p>
+
+            <div class="tour-box">
+
+                <h3 id="tourPlanetName">
+                    Welcome to Planet Tour!
+                </h3>
+
+                <p id="tourPlanetInfo">
+                    Click Start Tour to begin your journey.
+                </p>
+
+                <button id="startTourBtn">Start Tour</button>
+
+                <button id="nextTourBtn" disabled>
+                    Next Planet
+                </button>
+
+                <button id="stopTourBtn" disabled>
+                    Stop Tour
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPARE PLANETS -->
+
+        <section id="compare">
+
+            <h2>Compare Planets</h2>
+
+            <p>Select two planets to compare their features.</p>
+
+            <div class="compare-box">
+
+                <label for="planetOne">First Planet:</label>
+
+                <select id="planetOne"></select>
+
+                <label for="planetTwo">Second Planet:</label>
+
+                <select id="planetTwo"></select>
+
+                <button id="compareBtn">
+                    Compare Now
+                </button>
+
+                <div id="comparisonResult"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ -->
+
+        <section id="quiz">
+
+            <h2>Solar System Quiz</h2>
+
+            <p>Test your knowledge about the planets!</p>
+
+            <div class="quiz-box">
+
+                <h3 id="question">
+                    Click Start Quiz to begin!
+                </h3>
+
+                <div id="answerOptions"></div>
+
+                <p id="quizFeedback"></p>
+
+                <p id="quizScore">Score: 0</p>
+
+                <button id="startQuizBtn">
+                    Start Quiz
+                </button>
+
+                <button id="nextQuestionBtn" disabled>
+                    Next Question
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- THANK YOU SECTION -->
+        <section id="thank-you" class="thank-you-section">
+
+            <div class="thank-you-card">
+
+                <div class="thank-you-rocket">🚀</div>
+
+                <p class="thank-you-label">✦ MISSION COMPLETED ✦</p>
+
+                <h2>THANK YOU FOR EXPLORING!</h2>
+
+                <p class="thank-you-message">
+                    The universe is endless, and so is the journey of learning.
+                    Keep exploring, keep discovering, and never stop dreaming!
+                </p>
+
+                <h3>✨ KEEP EXPLORING. KEEP DISCOVERING. ✨</h3>
+
+                <button onclick="document.querySelector('nav a[href=\'#home\']').click()">
+                    🏠 Back to Home
+                </button>
+
+
+            </div>
+
+                    </section>
+
+        <!-- DOCUMENTATION SECTION -->
+        <section id="documentation" class="documentation-section">
+
+            <h2>Project Documentation</h2>
+
+            <a href="./documentation.pdf" target="_blank"
+               class="doc-btn" rel="noopener">
+                📄 View Documentation
+            </a>
+
+        </section>
+
+    </main>
+</section>
+
+            
+
+    </main>
+
+
+    <!-- JAVASCRIPT FILES -->
+      <script src="planets.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="solar3d.js"></script>
+
+
+        
+
+
+   
+
+</body>
+
+</html>
